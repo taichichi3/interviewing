@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>컬러 그리드</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 인트로: 위의 interviewing을 가운데 회색 interviewing에 끌어다 겹치면 시작 -->
+  <div id="intro">
+    <div class="intro-word intro-target">interviewing</div>
+    <div class="intro-word intro-drag" id="intro-drag">interviewing</div>
+    <!-- 인트로 화면의 저작권 표시 (기존과 같은 모양) -->
+    <div class="copyright">interviewing © 2026</div>
+  </div>
+  <!-- 배경: 양쪽에서 계속 나와 가운데에서 겹치는 면 -->
+  <div id="bg-motion"></div>
+  <!-- 화면 상단 흰색 부분 -->
+  <div id="topbar">
+    <!-- 왼쪽 상단 제목 -->
+    <div class="site-title"><span class="site-title-box"><span class="title-gray">inter</span><span class="title-black">view</span><span class="title-gray">ing</span></span></div>
+    <!-- 상단 오른쪽 버튼 세 개 -->
+    <a class="top-box" data-page="home">home</a>
+    <a class="top-box" data-page="howto">how to</a>
+    <a class="top-box" data-page="info">info</a>
+  </div>
+
+  <!-- how to 화면 / info 화면 (처음엔 숨겨져 있음) -->
+  <div id="page-howto" class="page">
+    <div class="info-wrap">
+      <p class="info-text">화면의 점을 드래그해 보세요.<br>검정색 점을 드래그하면 오른쪽에서, 회색 점을 드래그하면 왼쪽에서 페이지가 등장합니다.<br>각각의 인터뷰를 함께 보거나 따로 볼 수 있습니다.<br>같은 숫자의 점을 차례로 드래그하면 페이지가 겹쳐집니다.<br>열었던 페이지는 클릭으로 닫을 수 있습니다.<br>한 번에 검정색 페이지 하나, 회색 페이지 하나씩 열 수 있어요.</p>
+    </div>
+  </div>
+  <div id="page-info" class="page">
+    <div class="info-wrap">
+      <!-- 왼쪽: 이미지 세로 배치 -->
+      <div class="info-images">
+        <img src="images/live1.jpg" alt="">
+        <img src="images/live2.jpg" alt="">
+      </div>
+      <!-- 오른쪽: 문구 -->
+      <p class="info-text">『interviewing』은 2026년 홍익대학교 사회문화적디자인 수업에서 김가민·김지은·김효은·박해림·윤지유가 기획 및 진행한 워크숍 《사다 사물 사담: 소비와 정체성》을 토대로 제작되었습니다. 이 책에 실린 글과 사진의 무단 전재 및 복사를 금합니다.</p>
+    </div>
+  </div>
+
+  <!-- 30개의 칸이 들어가는 곳 (칸은 script.js가 자동으로 만들어요) -->
+  <div id="grid"></div>
+
+  <div id="sidebar-left" class="sidebar"></div>
+  <div id="sidebar-right" class="sidebar"></div>
+
+  <!-- 왼쪽 하단 저작권 표시 -->
+  <div class="copyright">interviewing © 2026</div>
+  <!-- 호버할 때 커서 옆에 뜨는 흰 사각형 팝업 -->
+  <div id="popup"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

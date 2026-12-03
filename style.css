@@ -1,0 +1,458 @@
+/* ===== 사이드바 텍스트 폰트 ===== */
+@font-face {
+  font-family: 'HSHwalgongGulim';
+  src: url('fonts/Heitz-Regular.otf') format('opentype');
+}
+
+/* ===== 상단 박스 폰트 ===== */
+@font-face {
+  font-family: 'Montserrat';
+  src: url('fonts/Montserrat-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: sans-serif;
+}
+
+/* ===== 화면 상단 흰색 부분 ===== */
+#topbar {
+  margin-left: var(--left-w, 0px);
+  width: calc(100vw - var(--left-w, 0px) - var(--right-w, 0px));  /* 사이드바만큼 좁아짐 */
+  height: 250px;          /* 흰색 부분 높이 */
+  background: transparent;
+  display: flex;                 /* 안의 박스들을 가로로 */
+  justify-content: flex-end;     /* 오른쪽으로 */
+  align-items: flex-start;       /* 위쪽으로 */
+  gap: 2px;                     /* 박스 사이 간격 */
+  padding: 10px;                 /* 화면 끝에서 박스까지 여백 */
+}
+
+
+/* 상단 오른쪽 버튼 (home, how to, info) */
+.top-box {
+  height: 40px;                  /* 버튼 세로 */
+  padding: 0 16px;               /* 글자 양옆 여백 → 글자 수에 맞춰 너비가 정해짐 */
+  display: flex;
+  align-items: center;           /* 글자 세로 가운데 */
+  justify-content: center;       /* 글자 가로 가운데 */
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 400;              /* 굵기 (100~900) */
+  font-size: 14px;               /* 글자 크기 */
+  color: #000000;
+  text-decoration: none;         /* 링크 밑줄 없애기 */
+  white-space: nowrap;           /* 글자 줄바꿈 안 함 (how to가 한 줄로) */
+  flex-shrink: 0;                /* 공간이 좁아져도 버튼이 찌그러지지 않음 */
+  cursor: pointer;
+}
+
+/* 호버했을 때만 글자 밑에 검정 실선 */
+.top-box:hover,
+.top-box:active {
+  text-decoration: underline;
+  text-decoration-color: #000000;      /* 실선 색 */
+  text-decoration-thickness: 1px;      /* 실선 두께 */
+  text-underline-offset: 4px;          /* 글자와 실선 사이 간격 */
+}
+
+/* ===== 왼쪽 상단 제목 (인터뷰잉) ===== */
+.site-title {
+  margin-right: auto;            /* 제목은 왼쪽 끝, 버튼들은 오른쪽 끝으로 */
+  margin-left: 20px;             /* 왼쪽 화면과의 간격 추가 */
+  height: 40px;                  /* 버튼과 같은 높이 → 글자 높이 줄이 맞음 */
+  display: flex;
+  align-items: center;
+  font-family: 'Montserrat', sans-serif;        /* 다른 영어 글자(버튼, 팝업)와 같은 폰트 */
+  font-size: 20px;               /* 글자 크기 */
+  white-space: nowrap;           /* 줄바꿈 안 함 */
+  flex-shrink: 0;
+}
+.site-title .title-gray {
+  color: #BDBDBD;                /* 인터, 잉 */
+}
+.site-title .title-black {
+  color: #000000;                /* 뷰 */
+}
+/* 제목 글자에 딱 맞는 흰색 박스 (인트로와 같은 방식) */
+.site-title-box {
+  line-height: 1;                  /* 박스가 글자 높이에 딱 맞게 (g 아래까지) */
+  padding: 2px 4px;                /* 글자와 박스 가장자리 사이 (인트로와 같게) */
+  background: #ffffff;             /* 박스 색 */
+}
+
+/* ===== 네모들이 흩어져 있는 흰 배경 영역 ===== */
+#grid {
+  position: relative;
+  background: transparent;                 /* 배경색 (뒤의 움직이는 띠가 보이게 투명) */
+    margin-left: var(--left-w, 0px);
+  width: calc(100vw - var(--left-w, 0px) - var(--right-w, 0px));  /* 사이드바만큼 좁아짐 */
+  height: calc(100vh - 250px);  /* 전체 화면 높이 - 상단 흰색 부분 높이 */
+  user-select: none;
+  touch-action: none;
+}
+
+/* ===== 각 네모 (크기는 script.js의 SQUARE_SIZE에서 조절) ===== */
+.cell {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  transition: background-color 0.4s, transform 0.4s;
+}
+
+/* 처음 들어왔을 때 정사각형이 하나씩 부드럽게 나타남 */
+.cell {
+  animation: cellAppear 0.6s ease both;   /* 0.6s = 한 개가 나타나는 데 걸리는 시간 */
+}
+/* 인트로가 끝나기 전까지는 멈춰서 안 보임 → 넘어가는 순간 시작 */
+.cell {
+  animation-play-state: paused;
+}
+body.started .cell {
+  animation-play-state: running;
+}
+@keyframes cellAppear {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* 칸 안에 나타나는 텍스트 */
+.cell-text {
+  font-size: 11px;                        /* 글자 크기 */
+  text-align: center;
+  padding: 4px;
+  pointer-events: none;
+}
+
+/* 짝 칸끼리 겹쳤을 때: 부푸는 정도와 단어 스타일 */
+.cell.swell {
+  transform: scale(1.4);                  /* 부푸는 정도 (1 = 원래 크기) */
+  z-index: 5;
+}
+.cell.swell .cell-text {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* 사이드바를 열어 둔 정사각형 → 사이드바 위로 올라옴 (다른 정사각형은 사이드바에 가려짐) */
+.cell.opened {
+  z-index: 30;
+}
+
+/* ===== 호버 팝업 (흰 사각형) ===== */
+#popup {
+  position: fixed;
+  display: none;
+  width: 30px;                            /* 팝업 크기 (정사각형) */
+  height: 30px;                           /* width와 같은 숫자로 */
+  padding: 4px;                            /* 텍스트와 팝업 가장자리 사이 간격 (면에 닿지 않게) */
+  overflow: hidden;
+  font-family: 'Montserrat', sans-serif;   /* 팝업 텍스트 폰트 */
+  font-size: 15px;                         /* 글자 크기 (14px → 15px) */
+  line-height: 1;
+  align-items: flex-end;                   /* 텍스트를 아래쪽으로 */
+  justify-content: flex-end;               /* 텍스트를 오른쪽으로 */
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* 회색 정사각형(1~15번)에 호버 → 회색 팝업, 파란 글자 */
+#popup.from-gray {
+  background: #E1E1E3;
+  color: #000000;
+}
+/* 파란 정사각형(16~30번)에 호버 → 파란 팝업, 흰 글자 */
+#popup.from-blue {
+  background: #000000;
+  color: #ffffff;
+}
+
+/* ===== 드래그 중에 커서를 따라다니는 칸 ===== */
+.ghost {
+  position: fixed;
+  pointer-events: none;
+  z-index: 50;
+  mix-blend-mode: multiply;                /* 밑의 칸과 색이 겹쳐 보이게 */
+}
+.ghost.snap {
+  transition: left 0.12s, top 0.12s, width 0.12s, height 0.12s;  /* 달라붙는 속도 */
+}
+
+body.dragging,
+body.dragging .cell {
+  cursor: grabbing;
+}
+
+
+/* ===== 왼쪽 / 오른쪽 사이드바 ===== */
+.sidebar {
+  position: fixed;
+  top: 0;
+  height: 100vh;                   /* 화면 세로 전체 */
+  z-index: 10;
+  overflow: hidden;
+}
+
+#sidebar-left {
+  left: 0;
+  width: var(--left-w, 0px);
+}
+#sidebar-right {
+  right: 0;
+  width: var(--right-w, 0px);
+}
+
+/* 정사각형 하나가 여는 사이드바 한 장 (나중에 연 것이 위에 겹쳐짐) */
+.sidebar-panel {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  overflow: hidden;
+}
+#sidebar-left .sidebar-panel {
+  left: 0;
+  background: #E1E1E3;             /* 왼쪽 사이드바 색 */
+}
+#sidebar-right .sidebar-panel {
+  right: 0;
+  background: #000000;             /* 오른쪽 사이드바 색 */
+}
+
+/* ===== 사이드바 안 텍스트 ===== */
+.sidebar-text {
+  font-family: 'HSHwalgongGulim', sans-serif;
+  font-size: 11px;                 /* 글자 크기 */
+  line-height: 1.6;                /* 줄 간격 */
+  padding: 20px 20px;              /* 사이드바 안쪽 여백 */
+  padding-top: 20px;               /* 위 여백만 따로 */
+}
+#sidebar-left .sidebar-text {
+  color: #222222;                  /* 왼쪽 사이드바 글자색 */
+  text-align: left;                /* 왼쪽 정렬 */
+}
+#sidebar-right .sidebar-text {
+  color: #ffffff;                  /* 오른쪽 사이드바 글자색 */
+  text-align: left;               /* 왼쪽 정렬 */
+}
+
+/* 사이드바 텍스트 위 물건 이름 */
+.sidebar-title {
+  font-family: 'Montserrat', 'HSHwalgongGulim', sans-serif;  /* 영어 → Montserrat, 한국어 → 하이츠 */
+  font-size: 13px;                 /* 글자 크기 */
+  text-align: left;                /* 왼쪽 정렬 */
+  letter-spacing: normal;          /* 사이드바 너비에 따라 자간이 변하지 않게 */
+  text-decoration: underline;          /* 글자 밑에만 실선 */
+  text-decoration-color: #000000;      /* 실선 색 (검정) */
+  text-decoration-thickness: 1px;      /* 실선 두께 */
+  text-underline-offset: 4px;          /* 글자와 실선 사이 간격 */
+  margin-bottom: 40px;             /* 실선과 아래 텍스트 사이 간격 */
+}
+
+/* 오른쪽(검정) 사이드바에서는 이름 밑 실선을 흰색으로 */
+#sidebar-right .sidebar-title {
+  text-decoration-color: #ffffff;
+}
+
+/* ===== 짝꿍 사이드바가 겹친 부분 ===== */
+.overlap {
+  position: fixed;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 20;
+  background: #4c3228;             /* 겹친 부분 색 */
+}
+.overlap .sidebar-text {
+  color: #ffffff;                  /* 겹친 부분 글자색 */
+}
+
+/* ===== how to / info 화면 ===== */
+.page {
+  display: none;
+  position: fixed;
+  top: 250px;                      /* 상단 흰색 부분 높이와 같게 */
+  left: 0;
+  width: 100vw;
+  height: calc(100vh - 250px);     /* 전체 화면 높이 - 상단 흰색 부분 높이 */
+  background: #ffffff;
+}
+body.on-howto #page-howto,
+body.on-info #page-info {
+  display: block;
+}
+/* how to / info 화면일 때: 첫 화면의 정사각형·사이드바 숨기기 (상태는 그대로 보관) */
+body.on-howto #grid, body.on-howto .sidebar, body.on-howto .overlap,
+body.on-info #grid, body.on-info .sidebar, body.on-info .overlap {
+  visibility: hidden;
+}
+/* how to / info 화면일 때: 상단은 항상 화면 전체 너비 → 버튼이 같은 자리에 */
+body.on-howto #topbar,
+body.on-info #topbar {
+  margin-left: 0;
+  width: 100vw;
+}
+
+/* ===== 배경 움직임: 양 끝에서 계속 나와 가운데에서 겹치고 반대편 끝으로 ===== */
+:root {
+  --bg-alpha: 0.01;           /* ★ 투명도: 0(안 보임) ~ 1(완전 검정). 0.1 = 10% */
+  --bg-band-width: 100vw;    /* 면 너비 (화면 너비와 같게) */
+  --bg-speed: 20s;           /* 면이 한쪽 끝에서 나와 반대편 끝으로 빠져나가는 시간 (클수록 느림) */
+}
+#bg-motion {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;               /* 모든 것 뒤에 깔림 */
+  pointer-events: none;      /* 클릭·호버에 영향 없음 */
+  overflow: hidden;
+}
+#bg-motion::before,
+#bg-motion::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--bg-band-width);
+  height: 100%;
+  background: rgba(0, 0, 0, var(--bg-alpha));
+  animation: var(--bg-speed) linear infinite;
+}
+/* 왼쪽 끝에서 나와 → 오른쪽 끝으로 */
+#bg-motion::before {
+  animation-name: bgFromLeft;
+}
+/* 오른쪽 끝에서 나와 → 왼쪽 끝으로 */
+#bg-motion::after {
+  animation-name: bgFromRight;
+}
+@keyframes bgFromLeft {
+  from { transform: translateX(calc(-1 * var(--bg-band-width))); }   /* 왼쪽 화면 밖에서 시작 */
+  to   { transform: translateX(100vw); }                             /* 오른쪽 화면 밖으로 */
+}
+@keyframes bgFromRight {
+  from { transform: translateX(100vw); }                             /* 오른쪽 화면 밖에서 시작 */
+  to   { transform: translateX(calc(-1 * var(--bg-band-width))); }   /* 왼쪽 화면 밖으로 */
+}
+
+/* ===== info 화면 ===== */
+.info-wrap {
+  display: flex;
+  align-items: flex-start;       /* 이미지와 문구 위쪽 줄 맞춤 */
+  gap: 20px;                     /* 이미지와 문구 사이 간격 */
+  padding: 20px;                 /* info 화면 가장자리 여백 */
+}
+/* 왼쪽 이미지들 (세로로) */
+.info-images {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;                     /* 이미지끼리 간격 */
+  flex-shrink: 0;
+}
+.info-images img {
+  width: 280px;                  /* 이미지 너비 (높이는 비율대로 자동) */
+  height: auto;
+  display: block;
+}
+/* 오른쪽 문구 */
+.info-text {
+  margin: 0;
+  font-family: 'HSHwalgongGulim', sans-serif;   /* 하이츠 */
+  font-size: 11px;               /* 글자 크기 */
+  line-height: 1.6;              /* 줄 간격 */
+  text-align: left;              /* 왼쪽 정렬 */
+  max-width: 400px;              /* 한 줄 최대 길이 → 넘으면 자동 줄바꿈 */
+  word-break: keep-all;          /* 한국어 단어 중간에서 안 끊기게 */
+}
+
+
+/* ===== 왼쪽 하단 저작권 표시 ===== */
+.copyright {
+  position: fixed;
+  bottom: 25px;                               /* 아래 화면과의 간격 */
+  left: calc(var(--left-w, 0px) + 20px);      /* 왼쪽 화면(또는 왼쪽 사이드바)과의 간격 */
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;                            /* 글자 크기 */
+  color: #000000;                             /* 글자색 */
+  white-space: nowrap;
+  pointer-events: none;                       /* 클릭·호버에 영향 없음 */
+  z-index: 5;
+}
+/* how to / info 화면에서는 사이드바가 숨겨지니까 → 항상 왼쪽 끝 기준 */
+body.on-howto .copyright,
+body.on-info .copyright {
+  left: 20px;
+}
+
+/* ===== 인트로 화면 ===== */
+#intro {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #ffffff;
+  z-index: 1000;                   /* 모든 것 위에 덮음 */
+  transition: opacity 0.6s;        /* 사라지는 속도 */
+  user-select: none;
+  touch-action: none;
+}
+#intro.hide {
+  opacity: 0;
+  pointer-events: none;            /* 사라진 뒤에는 아래 페이지를 그대로 쓸 수 있게 */
+}
+.intro-word {
+  position: absolute;
+  transform: translate(-50%, -50%);  /* 글자 한가운데를 기준으로 위치 */
+  font-family: 'Montserrat', sans-serif;
+  font-size: 100px;                 /* 글자 크기 */
+  white-space: nowrap;
+  line-height: 1;                  /* 박스가 글자 높이에 딱 맞게 */
+  padding: 2px 4px;                /* 글자와 박스 가장자리 사이 (위아래 2px, 양옆 4px) */
+  background: #E1E1E3;             /* 박스 색 */
+}
+/* 가운데 회색 interviewing (목표) */
+.intro-target {
+  left: 50%;
+  top: 36%;                        /* 화면 세로 가운데 */
+  color: #ffffff;
+}
+/* 위쪽 검정 interviewing (끄는 것) */
+.intro-drag {
+  left: 50%;
+  top: 30%;                        /* 처음 위치: 화면 위에서 30% (숫자 작을수록 위로) */
+  color: #000000;
+  cursor: grab;
+  z-index: 1;                      /* 회색 글자 위로 겹치게 */
+}
+.intro-drag:active {
+  cursor: grabbing;
+}
+/* 가까이 놓았을 때 회색 글자에 딱 붙는 움직임 */
+.intro-drag.snap {
+  transition: left 0.2s, top 0.2s;
+}
+
+/* how to 문구만 한 줄 길이 따로 */
+#page-howto .info-text {
+  max-width: 600px;              /* how to 한 줄 최대 길이 */
+}
+
+/* ===== 인트로 힌트: 가만히 있으면 검정 interviewing이 회색 쪽으로 살짝 움직임 ===== */
+.intro-drag.hint {
+  animation: introNudge 2s ease-in-out infinite;   /* 2s = 한 번 움직이고 쉬는 주기 */
+}
+@keyframes introNudge {
+  0%, 40%, 100% { transform: translate(-50%, -50%); }               /* 원래 자리 */
+  20%           { transform: translate(-50%, calc(-50% + 16px)); }  /* 16px 아래로 */
+}

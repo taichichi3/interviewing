@@ -269,10 +269,10 @@ body.dragging .cell {
   height: 100vh;
   overflow: hidden;
   z-index: 20;
-  background: #4c3228;             /* 겹친 부분 색 */
+  background: #88ff72;             /* 겹친 부분 색 */
 }
 .overlap .sidebar-text {
-  color: #ffffff;                  /* 겹친 부분 글자색 */
+  color: #000000;                  /* 겹친 부분 글자색 */
 }
 
 /* ===== how to / info 화면 ===== */
